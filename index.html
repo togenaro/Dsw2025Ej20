@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 20</title>
+</head>
+<body>
+  <div id="container">
+    <button id="generarTabla">Generar Tabla</button>
+  </div>
+
+  <script>
+    // Esperamos que el HTML esté completamente cargado antes de usarlo
+    document.addEventListener("DOMContentLoaded", function() {
+
+      // Buscamos el botón y le agregamos un "escuchador" para el clic
+      document.getElementById("generarTabla").addEventListener("click", function() {
+
+        // Obtenemos el div donde pondremos la tabla
+        const contenedor = document.getElementById("container");
+
+        // Limpiamos el contenido del div (por si el usuario hace clic varias veces)
+        contenedor.innerHTML = '';
+
+        // Creamos los elementos principales de la tabla
+        const table = document.createElement("table");
+        const thead = document.createElement("thead");
+        const tbody = document.createElement("tbody");
+
+        // --- CABECERA ---
+        const headerRow = document.createElement("tr");
+
+        // Lista con los nombres de las columnas
+        const headers = ["Número de orden", "Nombre de Cliente"];
+
+        // Creamos cada celda de encabezado con un forEach
+        headers.forEach(headerText => {
+          const th = document.createElement("th");
+          th.textContent = headerText; // texto dentro de la celda
+          headerRow.appendChild(th);   // la añadimos a la fila de encabezado
+        });
+
+        thead.appendChild(headerRow);
+        table.appendChild(thead);
+
+        // --- CUERPO ---
+        // Datos (array de objetos)
+        const data = [
+          { numero: "#1", nombre: "Julian" },
+          { numero: "#2", nombre: "Maria" }
+        ];
+
+        // Recorremos cada objeto del array
+        data.forEach(item => {
+          const row = document.createElement("tr"); // nueva fila
+          // Recorremos los valores de cada objeto (#1, Julian)
+          Object.values(item).forEach(text => {
+            const cell = document.createElement("td");
+            cell.textContent = text; // texto dentro de la celda
+            row.appendChild(cell);   // añadimos la celda a la fila
+          });
+          tbody.appendChild(row); // añadimos la fila al cuerpo
+        });
+
+        table.appendChild(tbody);
+
+        // Agregamos un borde a la tabla (solo para verla mejor)
+        table.setAttribute("border", "1");
+
+        // Finalmente, ponemos la tabla dentro del div
+        contenedor.appendChild(table);
+      });
+    });
+  </script>
+</body>
+</html>
